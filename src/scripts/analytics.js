@@ -1,16 +1,19 @@
 // Google Tag Manager, loaded from an external bundle so the CSP needs no inline script.
 // Equivalent to Google's standard GTM snippet: queue the gtm.js start event, then load the container.
-// The container ID comes from site.analytics.gtmId via <html data-gtm-id>; no ID means no tracking.
-const id = document.documentElement.dataset.gtmId;
+// Container IDs come from site.analytics.gtmIds via <html data-gtm-id>, space-separated; none means no tracking.
+// The containers share one dataLayer, so the start event is pushed once and every container sees it.
+const ids = (document.documentElement.dataset.gtmId || '').split(/\s+/).filter(Boolean);
 
-if (id) {
+if (ids.length) {
   const dataLayer = (window.dataLayer = window.dataLayer || []);
   dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
 
-  const script = document.createElement('script');
-  script.async = true;
-  script.src = `https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(id)}`;
-  document.head.appendChild(script);
+  for (const id of ids) {
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = `https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(id)}`;
+    document.head.appendChild(script);
+  }
 
   // Every installer link is a Button with cta="download" (hero, download section, agent team).
   // In GTM: Trigger = Custom Event "download_click"; read the fields below with Data Layer Variables.

@@ -58,7 +58,7 @@ The installer is served from `/downloads/` on the same site and is not in this r
 
 ## Analytics (Google Tag Manager)
 
-The container ID is `analytics.gtmId` in `src/data/site.ts` (empty string turns tracking off). `src/scripts/analytics.js` loads GTM from an external bundle, so the CSP needs no inline script, and pushes a `download_click` event to the `dataLayer` whenever an installer link (`data-cta="download"`) is clicked, with `file_name`, `link_url`, `link_text` and `cta_location`.
+The container IDs are `analytics.gtmIds` in `src/data/site.ts`: this site's own container (`GTM-P8QGT724`), then the shared yeahlolnice.com container (`GTM-W5SZSFFV`), so one GA4 property covers every yeahlolnice.com site. An empty list turns tracking off. `src/scripts/analytics.js` loads GTM from an external bundle, so the CSP needs no inline script, and pushes a `download_click` event to the `dataLayer` whenever an installer link (`data-cta="download"`) is clicked, with `file_name`, `link_url`, `link_text` and `cta_location`.
 
 - In GTM, track downloads with a **Custom Event** trigger named `download_click` feeding a GA4 Event tag; add Data Layer Variables for the fields above.
 - The CSP in `nginx.conf` and `public/web.config` allows Google Tag Manager and GA4 only. GTM **Custom HTML** tags and tags that load other domains (ads pixels and so on) are blocked until both CSPs allow them.

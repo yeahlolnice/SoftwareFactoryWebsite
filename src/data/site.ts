@@ -187,8 +187,12 @@ export interface Site {
     logoLabel: string;
     proofLabel: string;
   };
-  /** Google Tag Manager container. Changing GTM's hosts or adding tags that load other domains needs a CSP update in nginx.conf and public/web.config. */
-  analytics: { gtmId: string };
+  /**
+   * Google Tag Manager containers, loaded in order: this site's own, then the shared yeahlolnice.com one
+   * (so a single GA4 property sees every yeahlolnice.com site). An empty list turns tracking off.
+   * Changing GTM's hosts or adding tags that load other domains needs a CSP update in nginx.conf and public/web.config.
+   */
+  analytics: { gtmIds: string[] };
   footer: {
     columns: { heading: string; links: Link[] }[];
     supportText: string;
@@ -675,7 +679,7 @@ export const site: Site = {
     copyright: 'All rights reserved.',
   },
 
-  analytics: { gtmId: 'GTM-P8QGT724' },
+  analytics: { gtmIds: ['GTM-P8QGT724', 'GTM-W5SZSFFV'] },
 
   social: [],
 };

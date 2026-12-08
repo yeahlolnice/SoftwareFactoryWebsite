@@ -17,7 +17,7 @@ const ogImage = new URL(site.seo.ogImage, site.siteUrl).href;
 ---
 
 <!doctype html>
-<html lang={site.locale} data-gtm-id={site.analytics.gtmId}>
+<html lang={site.locale} data-gtm-id={site.analytics.gtmIds.join(' ')}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
